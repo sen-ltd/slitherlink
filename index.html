@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slitherlink — constraint-propagation loop solver</title>
+    <meta
+      name="description"
+      content="Slitherlink (loop puzzle) with a constraint-propagation solver: sound clue and vertex-degree rules propagated to a fixpoint, plus a backtracking search that proves every bundled puzzle has a unique single-loop solution."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Slither<span>link</span></h1>
+        <p class="sub">
+          Draw one closed loop. Each number = how many of its four edges the loop uses.
+          Click an edge to cycle line → ✕ → blank.
+        </p>
+      </header>
+
+      <div id="wrap">
+        <div id="board" aria-label="slitherlink board"></div>
+      </div>
+
+      <div class="hud">
+        <span id="status"></span>
+      </div>
+
+      <div class="controls">
+        <label>Puzzle
+          <select id="puzzle"></select>
+        </label>
+        <button id="hint">Hint</button>
+        <button id="solve">Solve</button>
+        <button id="clear">Clear</button>
+      </div>
+
+      <p class="note">
+        The solver is two layers. First a <strong>sound propagation</strong>
+        pass: a clued cell whose lines already equal its number crosses off the
+        rest (and vice-versa), and every lattice vertex must finish with loop
+        degree 0 or 2, which forces or forbids its edges. Each new certainty
+        re-triggers its neighbours, running to a <strong>fixpoint</strong> — this
+        is exactly what <em>Hint</em> replays, one guess-free deduction at a
+        time. When logic alone stalls, a <strong>backtracking search</strong>
+        takes over, pruning any branch that closes a stray sub-loop, and it
+        <em>proves</em> the answer is unique. Every bundled puzzle's clues are
+        derived from a picture, and that picture is verified to be the one and
+        only solution.
+      </p>
+    </main>
+  </body>
+  <script type="module" src="/src/main.ts"></script>
+</html>

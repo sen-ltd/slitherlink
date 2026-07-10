@@ -1,0 +1,22 @@
+{
+  "name": "slitherlink",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Slitherlink (loop puzzle) with a constraint-propagation solver: sound clue + vertex-degree rules propagated to a fixpoint, plus a backtracking search that proves every bundled puzzle has a unique single-loop solution. TypeScript, no runtime deps.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT",
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}
