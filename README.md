@@ -83,3 +83,11 @@ src/main.ts             — SVG shell: clickable edges, Hint, animated Solve
 ## License
 
 MIT
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/slitherlink/
+- 📝 記事: https://qiita.com/sen-ltd/items/b5e91c2d388e70da0e04
+- 📝 dev.to: https://dev.to/sendotltd/solving-slitherlink-with-constraint-propagation-fixpoint-cluevertex-rules-closed-loop-pruning-500j
+<!-- /sen-publish:links -->
